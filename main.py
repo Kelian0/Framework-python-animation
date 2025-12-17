@@ -15,16 +15,25 @@ def main():
     # timeline.add_audio("raw/audio/...")
 
     timeline.add_video(TextClipItem(
-        text="...",
-        position=("center", "bottom"),
-        fontsize=48,
-        color="white",
+        text="@Vertex_py",
+        fontsize=40,
+        vertical_align="center",
+        start=0,
+        duration=1
+        ))
+    
+    timeline.add_video(TextClipItem(
+        text="FOLLOW FOR MORE",
+        fontsize=80,
+        vertical_align="bottom",
+        stroke_color="#FF0000FF",
+        stroke_width=5,
         start=0,
         duration=2
         ))
 
     composer = Composer(timeline)
-    composer.render("renders/output.mp4")
+    composer.render("renders/finals/output.mp4")
 
     pass
 

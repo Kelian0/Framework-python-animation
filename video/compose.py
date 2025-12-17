@@ -1,7 +1,7 @@
 from moviepy import CompositeVideoClip, CompositeAudioClip
 
 class Composer:
-    def __init__(self, timeline, resolution=(1920, 1080)):
+    def __init__(self, timeline, resolution=(1080, 1920)):
         self.timeline = timeline
         self.resolution = resolution
     
