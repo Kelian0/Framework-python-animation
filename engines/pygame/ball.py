@@ -30,7 +30,7 @@ class Ball:
 
     def update_color(self):
         self.hue += 0.01 
-        
+
         if self.hue > 1:
             self.hue -= 1
 

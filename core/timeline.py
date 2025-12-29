@@ -1,9 +1,10 @@
 from dataclasses import dataclass
+from typing import Optional
 
 @dataclass
 class TrackItem:
     start: float
-    duration: float
+    duration: Optional[float] 
 
     def to_moviepy(self):
         raise NotImplementedError

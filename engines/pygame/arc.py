@@ -1,6 +1,8 @@
 import math
 import pygame
 import pymunk
+import numpy as np
+from .particule import Particle
 
 class Arc:
 
@@ -92,6 +94,8 @@ class Arc:
     def _rotate(self, angle_degrees):
         self.angle_start_deg = self.angle_start_deg + angle_degrees % (2*math.pi )
         self.angle_end_deg = self.angle_end_deg + angle_degrees % (2*math.pi )
+        self.angle_start_rad = math.radians(self.angle_start_deg)
+        self.angle_end_rad = math.radians(self.angle_end_deg)
         if self.enable_physics:
             self.body.angle += math.radians(angle_degrees)
     
@@ -123,8 +127,26 @@ class Arc:
         self.set_radius(self.radius - red_radius)
         
 
-    def destroy(self):
+    def destroy(self, particle_list=None):
+
+        if particle_list is not None:
+            particle_count = 60
+            
+            for i in range(particle_count):
+                speed = np.random.uniform(-100, 100)
+                angle = (i / particle_count) * 2 * math.pi + np.random.uniform(-0.1, 0.1)
+                
+                p_x = self.center[0] + self.radius * math.cos(angle) + np.random.uniform(-1, 1)
+                p_y = self.center[1] + self.radius * math.sin(angle) + np.random.uniform(-1, 1)
+                
+                p = Particle(position=(p_x, p_y), color=self.color)
+                
+                p.vx = math.cos(angle) * speed
+                p.vy = math.sin(angle) * speed
+                
+                particle_list.append(p)
+
+        self.space.remove(self.body)
         for shape in self.shapes:
                 if shape is not None:
                     self.space.remove(shape)
-        self.space.remove(self.body)
